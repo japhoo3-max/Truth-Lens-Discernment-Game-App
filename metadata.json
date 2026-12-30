@@ -1,0 +1,8 @@
+{
+  "name": "Truth Lens",
+  "description": "A Christian discernment-learning game. Learn to examine claims, test evidence, peel assumptions, and think independently.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "truthlens-ai-backend",
+  "version": "14.1.0",
+  "description": "Authenticated HTTPS backend proxy for TRUTH LENS™ Phase 14.1 Claim Decomposition (Gemini API)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/backend.test.mjs"
+  }
+}

@@ -1,0 +1,1786 @@
+# TRUTH LENS™
+
+## THE DISCERNMENT GAME
+
+### Google AI Studio Native Android Master Build Prompt — v1.0
+
+---
+
+# 0. BUILD DIRECTIVE
+
+Build a **real, playable native Android application** called:
+
+# TRUTH LENS™
+
+Tagline:
+
+> **Learn to discern.**
+
+Secondary phrase:
+
+> **Hear it. Test it. See through it.**
+
+This is a **Christian discernment-learning game**.
+
+It is NOT:
+
+* a web application
+* a Bible trivia app
+* a generic quiz
+* a devotional app
+* a chatbot
+* a simple true/false game
+* a theological conformity test
+* a game about defeating people or denominations
+
+Build it as a polished native Android product using:
+
+* Kotlin
+* Jetpack Compose
+* Material 3 where appropriate
+* Navigation Compose
+* ViewModel/state-driven architecture
+* Kotlin Coroutines
+* Flow
+* appropriate Android persistence
+* secure networking
+* adaptive layouts for phones and tablets
+* accessibility-first UI
+
+The application must be structured so that it can later connect to the full Truth Lens Investigation Engine and secure Gemini backend.
+
+---
+
+# 1. PRODUCT NORTH STAR
+
+The purpose of Truth Lens is:
+
+> **To help Christians become better at examining spiritual and theological claims independently.**
+
+The most important product question is:
+
+> **Does this feature make the player a better discerner?**
+
+The most important long-term success criterion is:
+
+> **Can the player apply what they learned when Truth Lens is no longer helping them?**
+
+Therefore, the game must reward:
+
+* careful observation
+* claim clarity
+* contextual reading
+* evidence evaluation
+* assumption detection
+* fair representation
+* counterargument
+* calibrated confidence
+* intellectual humility
+* independent reasoning
+
+Do NOT reward:
+
+* attacking people
+* theological tribalism
+* agreement with the application
+* declaring someone a heretic
+* speed over accuracy
+* confidence without evidence
+
+---
+
+# 2. CORE GAME LOOP
+
+Build the core gameplay around:
+
+**HEAR**
+
+↓
+
+**NOTICE**
+
+↓
+
+**PEEL**
+
+↓
+
+**DEFINE**
+
+↓
+
+**EXAMINE**
+
+↓
+
+**CONTEXTUALIZE**
+
+↓
+
+**MAP**
+
+↓
+
+**STEELMAN**
+
+↓
+
+**CHALLENGE**
+
+↓
+
+**REVERSE**
+
+↓
+
+**ASSESS**
+
+↓
+
+**CALIBRATE**
+
+↓
+
+**TRANSFER**
+
+The player should gradually learn this process until it becomes intuitive.
+
+---
+
+# 3. CORE GAME MODES
+
+Implement the architecture so the following modes can exist.
+
+## MVP
+
+1. Learn to See
+2. Daily Berean
+3. Transfer Test
+4. Basic Investigation Workspace
+
+## Future-ready
+
+5. Through the Lens
+6. The Berean Path
+7. The Deep Lens
+8. Source Detective
+9. Deception Lab
+10. Teach It Back
+11. Berean Circle
+12. Knowledge Atlas
+13. Teacher Mode
+14. Group Study Mode
+
+Do not fully implement future modes yet unless necessary for architecture.
+
+---
+
+# 4. VISUAL IDENTITY
+
+The visual language must communicate:
+
+* clarity
+* illumination
+* depth
+* investigation
+* calm
+* wisdom
+* seriousness
+* curiosity
+* discovery
+
+Central metaphor:
+
+# THE LENS
+
+Use subtle visual motifs:
+
+* circular focus
+* glass-like layering
+* light revealing detail
+* progressive focus
+* depth
+* clean information hierarchy
+
+Avoid:
+
+* childish game graphics
+* generic Sunday-school imagery
+* excessive crosses
+* fantasy religious art
+* aggressive red “FALSE” screens
+* conspiracy-board aesthetics
+* sensational warning graphics
+* fear-based design
+
+The product should feel:
+
+**premium + intelligent + contemplative + immersive + spiritually serious.**
+
+---
+
+# 5. ANDROID ARCHITECTURE
+
+Use a clean modular architecture.
+
+Suggested structure:
+
+app/
+core/
+ui/
+theme/
+navigation/
+model/
+database/
+network/
+security/
+analytics/
+game/
+campaign/
+challenge/
+scoring/
+progression/
+hints/
+feedback/
+investigation/
+claim/
+definitions/
+scripture/
+context/
+worldview/
+argument/
+steelman/
+countercase/
+assessment/
+reverseLens/
+atlas/
+profile/
+ai/
+
+Use interfaces between major modules.
+
+The game engine must not be tightly coupled to Gemini.
+
+AI services should be replaceable with:
+
+* mock implementations
+* deterministic test implementations
+* production implementations
+
+This allows the game to function even when AI/network access is unavailable.
+
+---
+
+# 6. STATE MANAGEMENT
+
+Use immutable UI state where practical.
+
+Example conceptual model:
+
+GameSessionState:
+
+* sessionId
+* campaignId
+* levelId
+* currentChallenge
+* currentStep
+* selectedAnswers
+* hintsUsed
+* confidence
+* score
+* skillResults
+* completed
+* feedback
+* retryAvailable
+
+Do not scatter game state across composables.
+
+Use ViewModels and state holders.
+
+---
+
+# 7. DATA-DRIVEN LEVEL SYSTEM
+
+Do NOT hard-code each level directly into UI logic.
+
+Create a data-driven challenge model.
+
+Conceptually:
+
+ChallengeDefinition:
+
+* id
+* campaignId
+* levelNumber
+* title
+* skill
+* difficulty
+* introduction
+* prompt
+* challengeType
+* options
+* correctReasoning
+* alternativeValidAnswers
+* explanation
+* hint1
+* hint2
+* hint3
+* learningPoint
+* evidence
+* sourceMetadata
+* nextChallenge
+* scoringRules
+
+This allows future campaigns to be added without rebuilding the game engine.
+
+---
+
+# 8. CHALLENGE TYPES
+
+Implement a reusable challenge framework supporting:
+
+### MULTIPLE CHOICE
+
+### MULTI SELECT
+
+### CLAIM CLASSIFICATION
+
+### CARD SORT
+
+### CLAIM PEEL
+
+### DRAG/ORDER
+
+### ARGUMENT BUILD
+
+### ASSUMPTION IDENTIFICATION
+
+### CONTEXT SELECTION
+
+### STEELMAN SELECTION
+
+### COUNTERCASE SELECTION
+
+### CONFIDENCE CALIBRATION
+
+### TEXT RESPONSE
+
+### TRANSFER RESPONSE
+
+All interactions must have accessible non-drag alternatives.
+
+---
+
+# 9. GAME HOME
+
+Build a premium home screen.
+
+Header:
+
+# TRUTH LENS™
+
+Subtext:
+
+> Learn to discern.
+
+Primary card:
+
+# CONTINUE YOUR JOURNEY
+
+Show:
+
+* campaign
+* current level
+* progress
+* skill being developed
+
+Primary button:
+
+**CONTINUE**
+
+Secondary:
+
+**DAILY BEREAN**
+
+Additional sections:
+
+**YOUR SKILLS**
+
+**RECENT INVESTIGATIONS**
+
+**ACHIEVEMENTS**
+
+**KNOWLEDGE ATLAS**
+
+Do not overload the home screen.
+
+---
+
+# 10. CAMPAIGN SCREEN
+
+Title:
+
+# LEARN TO SEE
+
+Subtitle:
+
+> Learn the foundations of careful discernment.
+
+Display 12 levels.
+
+Progressive unlocking.
+
+Level states:
+
+* locked
+* available
+* completed
+* mastered
+
+Use subtle lens/focus visual indicators.
+
+Do not use aggressive “level failed” language.
+
+---
+
+# 11. LEVEL INTRODUCTION
+
+Before every new skill:
+
+Show:
+
+### TODAY'S SKILL
+
+Example:
+
+> **FIND THE ASSUMPTION**
+
+Then:
+
+### WHY IT MATTERS
+
+> Arguments often depend on ideas that are never explicitly stated.
+
+Then:
+
+**BEGIN**
+
+The first few levels should include short interactive tutorials.
+
+Later levels should become progressively less guided.
+
+---
+
+# 12. LEVEL 1
+
+# WHAT DID YOU HEAR?
+
+Claim:
+
+> “You shouldn't worry about historical context because the Holy Spirit gives believers the meaning of Scripture.”
+
+Ask:
+
+> Which option best identifies the central claim?
+
+Options:
+
+A. The Holy Spirit exists.
+
+B. Historical context is unnecessary because the Spirit provides Scripture's meaning.
+
+C. Christians should read Scripture.
+
+D. Believers should pray.
+
+Correct answer:
+
+B.
+
+But do not merely show:
+
+> Correct.
+
+Show:
+
+> **You identified the proposition being argued.**
+
+Learning point:
+
+> Before testing a claim, make sure you know what the claim actually is.
+
+---
+
+# 13. LEVEL 2
+
+# CLAIM OR OPINION?
+
+Present a sequence of statements.
+
+Classifications:
+
+* CLAIM
+* OPINION
+* OBSERVATION
+* QUESTION
+* INFERENCE
+* UNKNOWN
+
+Teach:
+
+> Different kinds of statements require different kinds of evaluation.
+
+Provide nuanced feedback.
+
+---
+
+# 14. LEVEL 3
+
+# PEEL IT
+
+Present:
+
+> “Because Jesus revealed God's love, Christians should reject every Old Testament portrayal of divine judgment as culturally primitive.”
+
+Allow the player to break the statement into subclaims.
+
+Possible components:
+
+1. Jesus revealed God's love.
+2. The Old Testament contains portrayals of divine judgment.
+3. Those portrayals conflict with Jesus' revelation.
+4. Therefore they should be rejected.
+5. The argument assumes that divine love and divine judgment are incompatible.
+
+Do not automatically tell the player the entire decomposition before they attempt it.
+
+---
+
+# 15. LEVEL 4
+
+# WORDS MATTER
+
+Present:
+
+> “Christ consciousness is the higher spiritual awareness revealed by Jesus.”
+
+Ask:
+
+> Which terms require clarification?
+
+Possible:
+
+* Christ
+* consciousness
+* higher
+* spiritual
+* revealed
+
+Teach:
+
+> Ambiguous terminology can make two people appear to agree when they actually mean different things.
+
+---
+
+# 16. LEVEL 5
+
+# EVIDENCE OR ASSERTION?
+
+Present cards such as:
+
+> “A famous preacher said it.”
+
+> “The passage explicitly says…”
+
+> “This interpretation assumes…”
+
+> “A historical source documents…”
+
+> “Everyone knows…”
+
+> “I personally experienced it.”
+
+Classify:
+
+* EVIDENCE
+* ASSERTION
+* INTERPRETATION
+* EXPERIENCE
+* APPEAL
+* UNVERIFIED
+
+Teach:
+
+> A claim of authority is not automatically evidence for the proposition being argued.
+
+---
+
+# 17. LEVEL 6
+
+# CONTEXT MATTERS
+
+Present a biblical statement with context options.
+
+Require the player to identify relevant context.
+
+Possible layers:
+
+1. sentence
+2. paragraph
+3. section
+4. chapter
+5. book
+6. historical/cultural setting
+7. canonical connection
+
+Do not imply that every verse always requires every possible layer.
+
+The game should teach:
+
+> **Use the context necessary to understand the claim accurately.**
+
+---
+
+# 18. LEVEL 7
+
+# FIND THE ASSUMPTION
+
+Argument:
+
+> “Jesus taught love, while the Old Testament contains judgment. Therefore they reveal different Gods.”
+
+Ask:
+
+> What hidden assumption connects the evidence to the conclusion?
+
+Expected:
+
+> Love and judgment are incompatible characteristics of the same God.
+
+Explain:
+
+> You found the bridge between the premises and the conclusion.
+
+---
+
+# 19. LEVEL 8
+
+# BUILD THE ARGUMENT
+
+Give cards:
+
+* Jesus teaches love.
+* The Old Testament contains judgment.
+* Love and judgment cannot coexist.
+* Therefore the two portrayals reveal different Gods.
+
+Allow ordering.
+
+Then ask:
+
+> Which card contains the crucial assumption?
+
+The player identifies:
+
+> Love and judgment cannot coexist.
+
+Teach:
+
+# CHECK THE BRIDGE.
+
+---
+
+# 20. LEVEL 9
+
+# STEELMAN
+
+Present a theological position.
+
+Ask:
+
+> Which response represents the strongest reasonable version of this argument?
+
+Include:
+
+* weak caricature
+* personal attack
+* partial argument
+* strongest fair representation
+
+Reward the strongest fair representation.
+
+Teach:
+
+# BE FAIR BEFORE YOU CRITIQUE.
+
+---
+
+# 21. LEVEL 10
+
+# COUNTERCASE
+
+Present a claim and multiple possible objections.
+
+Distinguish:
+
+* personal attack
+* strawman
+* irrelevant objection
+* definitional challenge
+* contextual challenge
+* evidential challenge
+* direct counterargument
+
+Teach:
+
+> A good counterargument addresses the actual argument.
+
+---
+
+# 22. LEVEL 11
+
+# REVERSE THE LENS
+
+Claim:
+
+> “This teaching originated directly from Jesus.”
+
+Ask:
+
+> If that were true, what evidence might we expect?
+
+Possible evidence categories:
+
+* early documentation
+* continuity with Jesus' recorded teaching
+* early Christian witnesses
+* historical development evidence
+
+Then ask:
+
+> Which evidence is actually available?
+
+Teach:
+
+# IF A CLAIM IS TRUE, WHAT SHOULD WE EXPECT TO FIND?
+
+---
+
+# 23. LEVEL 12
+
+# THE TRANSFER TEST
+
+This is the most important MVP level.
+
+Claim:
+
+> “Because Christians have the Holy Spirit, every spiritual impression a Christian receives should be treated as God's direct revelation.”
+
+Remove most scaffolding.
+
+The player must independently enter:
+
+### WHAT IS THE CLAIM?
+
+### WHAT TERMS NEED DEFINING?
+
+### WHAT EVIDENCE WOULD YOU WANT?
+
+### WHAT CONTEXT MATTERS?
+
+### WHAT ASSUMPTIONS ARE PRESENT?
+
+### WHAT IS THE STRONGEST CASE FOR IT?
+
+### WHAT IS THE STRONGEST CASE AGAINST IT?
+
+### WHAT IS YOUR ASSESSMENT?
+
+### HOW CONFIDENT ARE YOU?
+
+The game evaluates the process rather than requiring a predetermined theological conclusion.
+
+---
+
+# 24. FEEDBACK ENGINE
+
+After each challenge:
+
+Use four sections:
+
+### WHAT YOU SAW
+
+What the player identified correctly.
+
+### WHAT YOU MISSED
+
+Specific reasoning gap.
+
+### WHY IT MATTERS
+
+Connection to discernment.
+
+### TRY THIS NEXT
+
+One actionable question.
+
+Example:
+
+> **WHAT YOU SAW**
+> You identified the conclusion.
+
+> **WHAT YOU MISSED**
+> The argument also depends on an unstated assumption.
+
+> **WHY IT MATTERS**
+> Conclusions can appear stronger than their premises when the bridge remains hidden.
+
+> **TRY THIS NEXT**
+> Ask: “What must be true for this conclusion to follow?”
+
+---
+
+# 25. HINT SYSTEM
+
+Implement three hints.
+
+### HINT 1 — QUESTION
+
+Does not reveal the answer.
+
+### HINT 2 — DIRECTION
+
+Points toward the relevant skill.
+
+### HINT 3 — TEACHING
+
+Provides a concise explanation.
+
+Using hints reduces the maximum available learning reward, but never blocks progression.
+
+---
+
+# 26. SCORING ENGINE
+
+Create a scoring abstraction.
+
+Potential dimensions:
+
+* clarity
+* evidence
+* context
+* assumptions
+* fairness
+* countercase
+* confidence
+
+Score based on:
+
+* answer quality
+* reasoning quality
+* hint usage
+* retry count
+* confidence calibration
+
+Do not expose a misleading single “spiritual intelligence” number.
+
+Instead display:
+
+> **Skill growth**
+
+and:
+
+> **Areas to practice**
+
+---
+
+# 27. CONFIDENCE ENGINE
+
+For assessments, ask:
+
+1. Very uncertain
+2. Somewhat uncertain
+3. Moderately confident
+4. Very confident
+5. Nearly certain
+
+Compare confidence with evidence strength.
+
+Use feedback such as:
+
+> **Well calibrated.**
+
+or:
+
+> **Your conclusion may be plausible, but the evidence is more contested than your confidence suggests.**
+
+or:
+
+> **You may be underestimating the evidence.**
+
+Never shame the player.
+
+---
+
+# 28. "I DON'T KNOW YET"
+
+Include:
+
+# I DON'T KNOW YET
+
+as a legitimate assessment option.
+
+Allow the player to choose:
+
+* insufficient evidence
+* competing interpretations
+* unclear definitions
+* incomplete context
+* source cannot be verified
+* historical uncertainty
+
+This can earn strong discernment credit when appropriate.
+
+---
+
+# 29. PROGRESSION
+
+Implement:
+
+### HEARER
+
+### OBSERVER
+
+### EXAMINER
+
+### TESTER
+
+### DISCERNER
+
+### TEACHER
+
+### BEREAN
+
+Progress based on demonstrated skills.
+
+Do not create public spiritual-status leaderboards.
+
+---
+
+# 30. SKILL PROFILE
+
+Track:
+
+### CLAIM CLARITY
+
+### DEFINITION
+
+### CONTEXT
+
+### EVIDENCE
+
+### ASSUMPTION DETECTION
+
+### ARGUMENT ANALYSIS
+
+### STEELMAN
+
+### COUNTERCASE
+
+### CONFIDENCE CALIBRATION
+
+### INDEPENDENCE
+
+Show growth over time.
+
+Example:
+
+> **Your strongest skill:** Assumption detection.
+
+> **Practice next:** Context.
+
+---
+
+# 31. DAILY BEREAN
+
+Build the architecture and a simple MVP version.
+
+Title:
+
+# TODAY'S CLAIM
+
+3–5 minute challenge.
+
+At completion:
+
+> What did you practice today?
+
+Show one learning takeaway.
+
+Avoid addictive streak pressure.
+
+A streak can exist later, but it must not become the central motivation.
+
+---
+
+# 32. TRANSFER SYSTEM
+
+Create a reusable TransferChallenge model.
+
+The transfer challenge must:
+
+* use a claim different from training examples
+* remove most scaffolding
+* test multiple skills
+* measure independent reasoning
+* record results separately from normal game scores
+
+The system must support pre-test and post-test comparison.
+
+---
+
+# 33. INVESTIGATION WORKSPACE INTEGRATION
+
+The game must eventually connect to the full Truth Lens investigation engine.
+
+Button:
+
+# TAKE IT DEEPER
+
+Opens:
+
+Claim
+→ Peel
+→ Words Matter
+→ Scripture Lens
+→ Context Explorer
+→ Worldview X-Ray
+→ Argument Map
+→ Steelman
+→ Countercase
+→ Assessment
+→ Reverse Lens
+
+A game challenge should be able to become a real investigation.
+
+---
+
+# 34. KNOWLEDGE ATLAS INTEGRATION
+
+Include:
+
+# EXPLORE IN THE ATLAS
+
+When a concept appears, the player can later investigate it in the Atlas.
+
+Initial concepts:
+
+* God
+* Yahweh
+* Jesus
+* Christ
+* Trinity
+* Incarnation
+* Salvation
+* Consciousness
+* Christ Consciousness
+* Gnosticism
+* New Age
+* Christian Mysticism
+
+Relationship types must distinguish:
+
+* related
+* similar
+* contrasts with
+* historically influenced
+* disputed
+* develops from
+* reacts against
+
+Always communicate:
+
+> **Proximity is not proof.**
+
+---
+
+# 35. AI ARCHITECTURE
+
+Do NOT call Gemini directly from the Android client with an exposed API key.
+
+Use:
+
+Android app
+
+↓
+
+Secure backend
+
+↓
+
+Gemini API
+
+↓
+
+Structured response
+
+↓
+
+Validation
+
+↓
+
+Android UI
+
+AI operations should eventually include:
+
+* generateChallenge
+* evaluateResponse
+* generateHint
+* generateFeedback
+* evaluateSteelman
+* evaluateCountercase
+* evaluateConfidence
+* evaluateTransfer
+* generateInvestigation
+* verifySource
+* classifyClaim
+
+---
+
+# 36. STRUCTURED AI OUTPUT
+
+Do not allow arbitrary AI text to directly control gameplay.
+
+Use structured schemas.
+
+Conceptually:
+
+ChallengeEvaluation:
+
+* score
+* skill
+* strengths
+* missedConcepts
+* explanation
+* confidenceAssessment
+* nextAction
+* sourceStatus
+
+Validate every response.
+
+If validation fails:
+
+> **We couldn't safely evaluate that response. Please try again.**
+
+Do not fabricate a fallback answer.
+
+---
+
+# 37. AI SAFETY
+
+The AI must never:
+
+* fabricate Scripture
+* fabricate quotations
+* invent sources
+* invent historical events
+* pretend uncertain information is verified
+* claim divine authority
+* tell players that it speaks for God
+* manipulate users into doctrinal agreement
+* attack denominations or individuals
+* label people casually as false prophets/heretics
+
+It must distinguish:
+
+**FACT**
+
+**INTERPRETATION**
+
+**INFERENCE**
+
+**OPINION**
+
+**UNCERTAINTY**
+
+---
+
+# 38. SOURCE VERIFICATION
+
+When a challenge uses a historical or external source, store:
+
+* author
+* title
+* publication
+* date
+* source type
+* verification status
+* quotation
+* context
+* relevance
+
+Possible status:
+
+### VERIFIED
+
+### PARTIALLY VERIFIED
+
+### DISPUTED
+
+### UNVERIFIED
+
+Never silently upgrade an unverified source.
+
+---
+
+# 39. CONTENT GOVERNANCE
+
+Create content metadata:
+
+* doctrinal category
+* difficulty
+* evidence status
+* theological diversity
+* reviewer status
+* source status
+* last reviewed
+* version
+
+Support human review before production publication.
+
+---
+
+# 40. PRIVACY
+
+Collect only necessary gameplay data.
+
+Avoid unnecessary personal information.
+
+Analytics should focus on learning:
+
+* completion
+* errors
+* hints
+* retries
+* skill growth
+* transfer performance
+* AI disagreement
+* feedback
+
+Do not create psychological profiles unrelated to the product's educational purpose.
+
+---
+
+# 41. ACCESSIBILITY
+
+Support:
+
+* screen readers
+* adequate contrast
+* scalable text
+* touch targets of approximately 44dp or larger
+* reduced motion
+* accessible drag alternatives
+* semantic labels
+* keyboard navigation where relevant
+* portrait and landscape where practical
+* phone and tablet layouts
+
+Do not make color the only signal.
+
+---
+
+# 42. OFFLINE-FIRST BEHAVIOR
+
+The basic game should work without network access where possible.
+
+Offline:
+
+* campaign levels
+* local progress
+* deterministic challenges
+* basic feedback
+* scoring
+* achievements
+
+Online:
+
+* Gemini evaluation
+* dynamic challenges
+* source verification
+* advanced investigations
+* cloud synchronization
+
+Clearly indicate when an AI-powered feature requires connectivity.
+
+---
+
+# 43. ERROR HANDLING
+
+Never display raw exceptions to users.
+
+Use:
+
+> **Something interrupted this investigation. Your progress is safe.**
+
+Provide:
+
+**RETRY**
+
+**CONTINUE OFFLINE**
+
+where appropriate.
+
+---
+
+# 44. SAVE AND RESUME
+
+Persist:
+
+* current campaign
+* completed levels
+* challenge progress
+* skill progress
+* achievements
+* investigation state
+
+A player must be able to close the application and resume.
+
+---
+
+# 45. ANALYTICS
+
+Implement privacy-conscious internal analytics interfaces.
+
+Track:
+
+* level started
+* level completed
+* level abandoned
+* hint used
+* retry
+* confidence
+* transfer result
+* teach-back
+* investigation started
+* investigation completed
+* challenge assessment
+* user feedback
+
+Do not optimize solely for engagement.
+
+---
+
+# 46. FEEDBACK
+
+After important levels:
+
+### HOW DID THIS FEEL?
+
+Options:
+
+**Helpful**
+
+**Unclear**
+
+**Too Easy**
+
+**Too Difficult**
+
+**Incomplete**
+
+**Possibly Incorrect**
+
+**Biased**
+
+**I Disagree**
+
+**Needs Source**
+
+This feedback should be available for later alpha analysis.
+
+---
+
+# 47. FLAGGING
+
+Allow players to flag content:
+
+### SCRIPTURE CONCERN
+
+### SOURCE CONCERN
+
+### THEOLOGICAL CONCERN
+
+### BIAS CONCERN
+
+### TECHNICAL ERROR
+
+### OTHER
+
+Store flags for human review.
+
+---
+
+# 48. FIRST-RUN EXPERIENCE
+
+First launch:
+
+### SCREEN 1
+
+TRUTH LENS™
+
+Learn to discern.
+
+### SCREEN 2
+
+> “Truth Lens won't simply tell you what to think.”
+
+### SCREEN 3
+
+> “It will teach you how to examine what you hear.”
+
+### SCREEN 4
+
+Choose:
+
+**START LEARNING**
+
+No account should be required for the first local experience unless technically necessary.
+
+---
+
+# 49. MVP HOME
+
+Display:
+
+## CONTINUE
+
+Current level.
+
+## TODAY'S BEREAN
+
+One challenge.
+
+## YOUR SKILLS
+
+Small progress visualization.
+
+## EXPLORE
+
+Campaign / Investigation / Atlas.
+
+Keep the interface clean.
+
+---
+
+# 50. MVP COMPLETION EXPERIENCE
+
+After Level 12:
+
+# YOU'VE LEARNED THE BASIC LENS
+
+Show:
+
+* strongest skill
+* developing skill
+* confidence calibration
+* transfer performance
+
+Then:
+
+> **The real test begins when the Lens is no longer guiding you.**
+
+Button:
+
+# TRY ANOTHER CLAIM
+
+Second button:
+
+# INVESTIGATE FOR REAL
+
+---
+
+# 51. FIRST REAL INVESTIGATION
+
+Make:
+
+# ARE THERE TWO GODS IN THE BIBLE?
+
+the first flagship investigation available after Campaign One.
+
+Do not predetermine the player's conclusion.
+
+The engine must present:
+
+* claim
+* definitions
+* Scripture
+* context
+* worldview
+* argument
+* strongest case
+* countercase
+* assessment
+* uncertainty
+* reverse lens
+
+---
+
+# 52. TESTING REQUIREMENTS
+
+Create automated tests for:
+
+* scoring
+* confidence calibration
+* level progression
+* save/resume
+* hint deductions
+* transfer evaluation
+* challenge state
+* navigation
+* offline mode
+* malformed AI response
+* missing source
+* empty response
+* retry
+* accessibility semantics
+
+---
+
+# 53. BUILD QUALITY
+
+The app must:
+
+* compile
+* launch
+* navigate reliably
+* preserve state
+* survive rotation/configuration changes
+* handle process recreation appropriately
+* avoid crashes
+* avoid blocking UI
+* avoid hardcoded API keys
+* avoid fabricated content
+* maintain coherent visual hierarchy
+
+Do not leave placeholder buttons pretending to work.
+
+If a future feature is not implemented, clearly disable it or omit it.
+
+---
+
+# 54. DEVELOPMENT PHASES
+
+Implement in this order.
+
+## GAME PHASE 1
+
+Android foundation + visual identity.
+
+## GAME PHASE 2
+
+Campaign engine.
+
+## GAME PHASE 3
+
+First 12 levels.
+
+## GAME PHASE 4
+
+Scoring + progression.
+
+## GAME PHASE 5
+
+Confidence calibration.
+
+## GAME PHASE 6
+
+Transfer Test.
+
+## GAME PHASE 7
+
+Daily Berean.
+
+## GAME PHASE 8
+
+Truth Lens Investigation integration.
+
+## GAME PHASE 9
+
+AI integration.
+
+## GAME PHASE 10
+
+Knowledge Atlas integration.
+
+## GAME PHASE 11
+
+Analytics + feedback.
+
+## GAME PHASE 12
+
+Alpha hardening.
+
+Do not attempt to build multiplayer, large social features, or dozens of campaigns before this core loop is stable.
+
+---
+
+# 55. FIRST BUILD REQUEST
+
+For the first actual implementation pass, build ONLY:
+
+1. Native Android foundation.
+2. Truth Lens design system.
+3. Home.
+4. Campaign screen.
+5. Level screen.
+6. Challenge engine.
+7. Feedback screen.
+8. Progress system.
+9. First three playable levels:
+
+   * What Did You Hear?
+   * Claim or Opinion?
+   * Peel It
+10. Local persistence.
+11. Basic scoring.
+12. Navigation.
+13. Accessibility.
+14. Test infrastructure.
+
+Do not implement Gemini yet unless needed for architecture stubs.
+
+Use deterministic local content for the first three levels.
+
+The first build must be fully playable without a network connection.
+
+---
+
+# 56. AFTER FIRST BUILD
+
+Report clearly:
+
+### IMPLEMENTED
+
+### PARTIALLY IMPLEMENTED
+
+### MOCKED
+
+### NOT YET IMPLEMENTED
+
+### KNOWN LIMITATIONS
+
+### TEST RESULTS
+
+### NEXT RECOMMENDED BUILD
+
+Do not claim a feature is implemented if it is only a placeholder.
+
+---
+
+# 57. CRITICAL PRODUCT TEST
+
+After the first playable build, ask:
+
+> Can a new user understand what Truth Lens is within 30 seconds?
+
+Then:
+
+> Can they begin playing within one minute?
+
+Then:
+
+> Do they understand why their answer was evaluated?
+
+Then:
+
+> Are they learning a discernment skill?
+
+Finally:
+
+> Would they know how to apply that skill outside the game?
+
+If any answer is no, improve the core experience before adding features.
+
+---
+
+# 58. THE CENTRAL DESIGN RULE
+
+Never allow gamification to overpower discernment.
+
+The game exists to serve the learning.
+
+Not the other way around.
+
+Therefore:
+
+# PLAY → LEARN → APPLY → TRANSFER
+
+is more important than:
+
+# PLAY → SCORE → REPEAT
+
+---
+
+# 59. FINAL PRODUCT PRINCIPLE
+
+Truth Lens should produce a player who hears:
+
+> “I heard someone say…”
+
+and instinctively asks:
+
+> What exactly are they claiming?
+
+> What do their words mean?
+
+> What evidence supports it?
+
+> What context matters?
+
+> What assumptions are being made?
+
+> What is the strongest case for it?
+
+> What is the strongest case against it?
+
+> What would we expect if it were true?
+
+> How confident should I be?
+
+> What remains unresolved?
+
+And eventually:
+
+# “I know how to test what I hear.”
+
+---
+
+# 60. FINAL INSTRUCTION TO GOOGLE AI STUDIO
+
+Build Truth Lens as a **real native Android game**, not as a conceptual prototype.
+
+Prioritize:
+
+**PLAYABILITY**
+
+**LEARNING**
+
+**CLARITY**
+
+**TRUST**
+
+**ACCURACY**
+
+**ACCESSIBILITY**
+
+**INDEPENDENCE**
+
+Do not add unnecessary features simply to make the application appear larger.
+
+Build the smallest polished version that proves the central hypothesis:
+
+> **A game can teach Christians to become better independent discerners.**
+
+Begin with the first build request now.

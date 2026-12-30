@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="research_exports" path="research_exports/" />
+    <files-path name="backup_exports" path="backups/" />
+    <cache-path name="backup_shares" path="backup_shares/" />
+</paths>
